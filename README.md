@@ -17,8 +17,34 @@ Enter the code for admin.py and models.py
 Execute Django admin and create details for 10 cars
 
 # PROGRAM
+admin.py
+```
+from django.contrib import admin
+from .models import DeliveryOrder
+
+
+@admin.register(DeliveryOrder)
+class DeliveryOrderAdmin(admin.ModelAdmin):
+    list_display = ('order_id', 'customer_name', 'food_item', 'price', 'quantity', 'total_amount', 'order_status')
+    ordering=('order_id',)
+```
+models.py
+```
+from django.db import models
+
+class DeliveryOrder(models.Model):
+    order_id = models.AutoField(primary_key=True)
+    customer_name = models.CharField(max_length=100)
+    food_item = models.CharField(max_length=100)
+    price = models.IntegerField()
+    quantity = models.IntegerField()
+    total_amount = models.IntegerField()
+    order_status = models.CharField(max_length=50)
+```
+
 # OUTPUT
-<img width="1920" height="1080" alt="WEB EXP-2" src="https://github.com/user-attachments/assets/a11e630b-41c3-4391-8f1d-e4c4fe2ccd58" />
+
+<img width="1916" height="1023" alt="WEB EXP-2" src="https://github.com/user-attachments/assets/51f90242-ff94-4680-bde9-4f5b57fc3b84" />
 
 
 # RESULT
