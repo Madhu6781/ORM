@@ -40,7 +40,7 @@ class DeliveryOrder(models.Model):
     quantity = models.IntegerField()
     total_amount = models.IntegerField()
     order_status = models.CharField(max_length=50)
-
+```
 # OUTPUT
 <img width="1916" height="1023" alt="WEB EXP-2" src="https://github.com/user-attachments/assets/96f5701e-2d3c-44f6-a88f-0f790129ae41" />
  
